@@ -4,6 +4,12 @@ import { useRef, useState } from 'react'
 import WordHighlight from './WordHighlight'
 import { alignScores } from '@/lib/pronunciation'
 import type { PronunciationResult, Sentence } from '@/lib/pronunciation'
+import wordTranslations from '@/content/word-translations.json'
+
+function lookupTranslation(word: string): string | undefined {
+  const key = word.toLowerCase().replace(/[¿?¡!.,;:'"«»]/g, '')
+  return (wordTranslations as Record<string, string>)[key]
+}
 
 interface Props {
   sentence: Sentence
@@ -242,7 +248,15 @@ export default function SentenceSection({ sentence, index, isActive, onActivate 
             </p>
             <div className="text-xl font-medium text-zinc-900 leading-relaxed flex flex-wrap gap-x-1 gap-y-1.5">
               {(result ? alignScores(sentence.spanish, result.words) : sentence.spanish.split(' ').map((word) => ({ word, score: null }))).map(
-                ({ word, score }, i) => <WordHighlight key={i} word={word} score={score} />
+                ({ word, score }, i) => (
+                  <WordHighlight
+                    key={i}
+                    word={word}
+                    score={score}
+                    translation={lookupTranslation(word)}
+                    speed={speed}
+                  />
+                )
               )}
             </div>
           </div>
