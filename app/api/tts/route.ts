@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
   const ssml = `
     <speak version="1.0" xml:lang="es-ES">
       <voice name="${SPANISH_VOICE}">
-        <prosody rate="0.9">${text}</prosody>
+        ${text}
       </voice>
     </speak>
   `.trim()

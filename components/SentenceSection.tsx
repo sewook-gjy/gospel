@@ -26,11 +26,16 @@ interface AzureNBest {
   Words: AzureWord[]
 }
 
+const SPEEDS = [0.5, 0.75, 1.0] as const
+type Speed = (typeof SPEEDS)[number]
+
 export default function SentenceSection({ sentence, index, isActive, onActivate }: Props) {
   const [recordingState, setRecordingState] = useState<RecordingState>('idle')
   const [isPlaying, setIsPlaying] = useState(false)
+  const [speed, setSpeed] = useState<Speed>(0.75)
   const [result, setResult] = useState<PronunciationResult | null>(null)
   const audioRef = useRef<HTMLAudioElement | null>(null)
+  const audioBlobUrl = useRef<string | null>(null)
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const recognizerRef = useRef<any>(null)
 
@@ -43,29 +48,33 @@ export default function SentenceSection({ sentence, index, isActive, onActivate 
 
     setIsPlaying(true)
     try {
-      const response = await fetch('/api/tts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: sentence.spanish }),
-      })
+      // Fetch only on first play; reuse cached blob URL afterwards
+      if (!audioBlobUrl.current) {
+        const response = await fetch('/api/tts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: sentence.spanish }),
+        })
+        if (!response.ok) throw new Error('TTS failed')
+        audioBlobUrl.current = URL.createObjectURL(await response.blob())
+      }
 
-      if (!response.ok) throw new Error('TTS failed')
-
-      const blob = await response.blob()
-      const url = URL.createObjectURL(blob)
-      const audio = new Audio(url)
+      const audio = new Audio(audioBlobUrl.current)
+      audio.playbackRate = speed
       audioRef.current = audio
 
-      audio.onended = () => {
-        setIsPlaying(false)
-        URL.revokeObjectURL(url)
-      }
+      audio.onended = () => setIsPlaying(false)
       audio.onerror = () => setIsPlaying(false)
 
       await audio.play()
     } catch {
       setIsPlaying(false)
     }
+  }
+
+  function handleSpeedChange(s: Speed) {
+    setSpeed(s)
+    if (audioRef.current) audioRef.current.playbackRate = s
   }
 
   async function handleRecord() {
@@ -253,7 +262,7 @@ export default function SentenceSection({ sentence, index, isActive, onActivate 
           </div>
 
           {/* Controls */}
-          <div className="flex items-center gap-3 pt-1">
+          <div className="flex items-center gap-3 pt-1 flex-wrap">
             <button
               onClick={handlePlay}
               disabled={recordingState !== 'idle'}
@@ -313,6 +322,23 @@ export default function SentenceSection({ sentence, index, isActive, onActivate 
                 </>
               )}
             </button>
+
+            {/* Speed selector */}
+            <div className="flex items-center gap-1 ml-auto">
+              {SPEEDS.map((s) => (
+                <button
+                  key={s}
+                  onClick={() => handleSpeedChange(s)}
+                  className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-colors ${
+                    speed === s
+                      ? 'bg-zinc-800 text-white'
+                      : 'bg-zinc-100 text-zinc-500 hover:bg-zinc-200'
+                  }`}
+                >
+                  {s === 1 ? '1×' : `${s}×`}
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Score breakdown */}
