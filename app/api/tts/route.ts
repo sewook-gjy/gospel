@@ -3,7 +3,7 @@ import { NextRequest } from 'next/server'
 const SPANISH_VOICE = 'es-ES-AlvaroNeural'
 
 export async function POST(request: NextRequest) {
-  const { text } = await request.json()
+  const { text, rate = 1.0 } = await request.json()
 
   const key = process.env.AZURE_SPEECH_KEY
   const region = process.env.AZURE_SPEECH_REGION
@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
   const ssml = `
     <speak version="1.0" xml:lang="es-ES">
       <voice name="${SPANISH_VOICE}">
-        ${text}
+        <prosody rate="${rate}">${text}</prosody>
       </voice>
     </speak>
   `.trim()

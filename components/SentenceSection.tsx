@@ -35,7 +35,7 @@ export default function SentenceSection({ sentence, index, isActive, onActivate 
   const [speed, setSpeed] = useState<Speed>(0.75)
   const [result, setResult] = useState<PronunciationResult | null>(null)
   const audioRef = useRef<HTMLAudioElement | null>(null)
-  const audioBlobUrl = useRef<string | null>(null)
+  const audioBlobUrlCache = useRef<Partial<Record<Speed, string>>>({})
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const recognizerRef = useRef<any>(null)
 
@@ -48,19 +48,18 @@ export default function SentenceSection({ sentence, index, isActive, onActivate 
 
     setIsPlaying(true)
     try {
-      // Fetch only on first play; reuse cached blob URL afterwards
-      if (!audioBlobUrl.current) {
+      // Cache per speed — Azure generates natural-sounding audio at each rate
+      if (!audioBlobUrlCache.current[speed]) {
         const response = await fetch('/api/tts', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text: sentence.spanish }),
+          body: JSON.stringify({ text: sentence.spanish, rate: speed }),
         })
         if (!response.ok) throw new Error('TTS failed')
-        audioBlobUrl.current = URL.createObjectURL(await response.blob())
+        audioBlobUrlCache.current[speed] = URL.createObjectURL(await response.blob())
       }
 
-      const audio = new Audio(audioBlobUrl.current)
-      audio.playbackRate = speed
+      const audio = new Audio(audioBlobUrlCache.current[speed])
       audioRef.current = audio
 
       audio.onended = () => setIsPlaying(false)
@@ -74,7 +73,6 @@ export default function SentenceSection({ sentence, index, isActive, onActivate 
 
   function handleSpeedChange(s: Speed) {
     setSpeed(s)
-    if (audioRef.current) audioRef.current.playbackRate = s
   }
 
   async function handleRecord() {
