@@ -1,8 +1,17 @@
 export interface Sentence {
   id: number
+  itemTitle?: string
+  itemTitleEn?: string
   korean: string
   english: string
   spanish: string
+}
+
+export interface Section {
+  id: string
+  title: string
+  titleEn: string
+  items: Sentence[]
 }
 
 export interface WordResult {

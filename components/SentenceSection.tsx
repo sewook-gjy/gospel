@@ -11,9 +11,13 @@ function lookupTranslation(word: string): string | undefined {
   return (wordTranslations as Record<string, string>)[key]
 }
 
+type GuideLang = 'korean' | 'english'
+type PracticeLang = 'spanish' | 'english'
+
 interface Props {
   sentence: Sentence
-  index: number
+  guideLang: GuideLang
+  practiceLang: PracticeLang
   isActive: boolean
   onActivate: () => void
 }
@@ -35,15 +39,25 @@ interface AzureNBest {
 const SPEEDS = [0.5, 0.75, 1.0] as const
 type Speed = (typeof SPEEDS)[number]
 
-export default function SentenceSection({ sentence, index, isActive, onActivate }: Props) {
+export default function SentenceSection({ sentence, guideLang, practiceLang, isActive, onActivate }: Props) {
+  const practiceText = practiceLang === 'spanish' ? sentence.spanish : sentence.english
+  const speechLang = practiceLang === 'spanish' ? 'es-ES' : 'en-US'
+
   const [recordingState, setRecordingState] = useState<RecordingState>('idle')
   const [isPlaying, setIsPlaying] = useState(false)
   const [speed, setSpeed] = useState<Speed>(0.75)
   const [result, setResult] = useState<PronunciationResult | null>(null)
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const audioBlobUrlCache = useRef<Partial<Record<Speed, string>>>({})
+  const prevPracticeLangRef = useRef(practiceLang)
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const recognizerRef = useRef<any>(null)
+
+  if (prevPracticeLangRef.current !== practiceLang) {
+    prevPracticeLangRef.current = practiceLang
+    audioBlobUrlCache.current = {}
+    setResult(null)
+  }
 
   async function handlePlay() {
     if (isPlaying) {
@@ -59,7 +73,7 @@ export default function SentenceSection({ sentence, index, isActive, onActivate 
         const response = await fetch('/api/tts', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text: sentence.spanish, rate: speed }),
+          body: JSON.stringify({ text: practiceText, rate: speed, lang: practiceLang }),
         })
         if (!response.ok) throw new Error('TTS failed')
         audioBlobUrlCache.current[speed] = URL.createObjectURL(await response.blob())
@@ -109,10 +123,10 @@ export default function SentenceSection({ sentence, index, isActive, onActivate 
       } = await import('microsoft-cognitiveservices-speech-sdk')
 
       const speechConfig = SpeechConfig.fromAuthorizationToken(token, region)
-      speechConfig.speechRecognitionLanguage = 'es-ES'
+      speechConfig.speechRecognitionLanguage = speechLang
 
       const pronunciationConfig = new PronunciationAssessmentConfig(
-        sentence.spanish,
+        practiceText,
         PronunciationAssessmentGradingSystem.HundredMark,
         PronunciationAssessmentGranularity.Word,
         true
@@ -197,16 +211,20 @@ export default function SentenceSection({ sentence, index, isActive, onActivate 
         }`}
         onClick={onActivate}
       >
-        <span
-          className={`shrink-0 flex items-center justify-center w-8 h-8 rounded-full text-sm font-semibold ${
-            isActive ? 'bg-blue-600 text-white' : 'bg-zinc-100 text-zinc-500'
-          }`}
-        >
-          {index + 1}
-        </span>
+        {sentence.itemTitle && (
+          <span
+            className={`shrink-0 px-2.5 py-1 rounded-full text-xs font-semibold ${
+              isActive ? 'bg-blue-600 text-white' : 'bg-zinc-100 text-zinc-600'
+            }`}
+          >
+            {guideLang === 'korean' ? sentence.itemTitle : (sentence.itemTitleEn ?? sentence.itemTitle)}
+          </span>
+        )}
 
         <span className="flex-1 min-w-0">
-          <span className="block text-sm font-medium text-zinc-800 truncate">{sentence.korean}</span>
+          <span className="block text-sm font-medium text-zinc-800 truncate">
+            {guideLang === 'korean' ? sentence.korean : sentence.english}
+          </span>
           {!isActive && (
             <span className="block text-xs text-zinc-400 truncate mt-0.5">{sentence.spanish}</span>
           )}
@@ -244,10 +262,10 @@ export default function SentenceSection({ sentence, index, isActive, onActivate 
           {/* Spanish — practice target, prominently at top */}
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-blue-500 mb-2">
-              Español · Practice
+              {practiceLang === 'spanish' ? 'Español' : 'English'} · Practice
             </p>
             <div className="text-xl font-medium text-zinc-900 leading-relaxed flex flex-wrap gap-x-1 gap-y-1.5">
-              {(result ? alignScores(sentence.spanish, result.words) : sentence.spanish.split(' ').map((word) => ({ word, score: null }))).map(
+              {(result ? alignScores(practiceText, result.words) : practiceText.split(' ').map((word) => ({ word, score: null }))).map(
                 ({ word, score }, i) => (
                   <WordHighlight
                     key={i}
@@ -261,16 +279,14 @@ export default function SentenceSection({ sentence, index, isActive, onActivate 
             </div>
           </div>
 
-          {/* English — bridge reference */}
+          {/* Guide language reference */}
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1">English</p>
-            <p className="text-sm text-zinc-500">{sentence.english}</p>
-          </div>
-
-          {/* Korean — native language reference */}
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1">한국어</p>
-            <p className="text-sm text-zinc-500">{sentence.korean}</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1">
+              {guideLang === 'korean' ? '한국어' : 'English'}
+            </p>
+            <p className="text-sm text-zinc-500">
+              {guideLang === 'korean' ? sentence.korean : sentence.english}
+            </p>
           </div>
 
           {/* Controls */}

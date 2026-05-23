@@ -1,9 +1,12 @@
 import { NextRequest } from 'next/server'
 
-const SPANISH_VOICE = 'es-ES-AlvaroNeural'
+const VOICES = {
+  spanish: { lang: 'es-ES', name: 'es-ES-AlvaroNeural' },
+  english: { lang: 'en-US', name: 'en-US-GuyNeural' },
+}
 
 export async function POST(request: NextRequest) {
-  const { text, rate = 1.0 } = await request.json()
+  const { text, rate = 1.0, lang = 'spanish' } = await request.json()
 
   const key = process.env.AZURE_SPEECH_KEY
   const region = process.env.AZURE_SPEECH_REGION
@@ -12,9 +15,11 @@ export async function POST(request: NextRequest) {
     return new Response('Azure Speech credentials not configured', { status: 500 })
   }
 
+  const voice = VOICES[lang as keyof typeof VOICES] ?? VOICES.spanish
+
   const ssml = `
-    <speak version="1.0" xml:lang="es-ES">
-      <voice name="${SPANISH_VOICE}">
+    <speak version="1.0" xml:lang="${voice.lang}">
+      <voice name="${voice.name}">
         <prosody rate="${rate}">${text}</prosody>
       </voice>
     </speak>
