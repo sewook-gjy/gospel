@@ -289,6 +289,19 @@ export default function SentenceSection({ sentence, guideLang, practiceLang, isA
             </p>
           </div>
 
+          {/* Scripture reference */}
+          {sentence.scripture && (
+            <div className="border-l-2 border-zinc-200 pl-3">
+              <p className="text-xs font-semibold text-zinc-400 mb-1">{sentence.scripture.ref}</p>
+              <p className="text-xs text-zinc-400 italic">
+                {guideLang === 'korean' ? sentence.scripture.korean : sentence.scripture.english}
+              </p>
+              {practiceLang === 'spanish' && (
+                <p className="text-xs text-zinc-400 italic mt-1">{sentence.scripture.spanish}</p>
+              )}
+            </div>
+          )}
+
           {/* Controls */}
           <div className="flex items-center gap-3 pt-1 flex-wrap">
             <button

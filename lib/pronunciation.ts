@@ -1,3 +1,10 @@
+export interface Scripture {
+  ref: string
+  korean: string
+  english: string
+  spanish: string
+}
+
 export interface Sentence {
   id: number
   itemTitle?: string
@@ -5,6 +12,7 @@ export interface Sentence {
   korean: string
   english: string
   spanish: string
+  scripture?: Scripture
 }
 
 export interface Section {

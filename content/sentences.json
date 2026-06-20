@@ -3,106 +3,175 @@
     {
       "id": "gospel",
       "title": "복음",
-      "titleEn": "Gospel",
+      "titleEn": "The Gospel",
       "items": [
         {
           "id": 1,
-          "itemTitle": "죄인",
-          "itemTitleEn": "Sinner",
-          "korean": "우리는 하나님을 배반하고 믿지 않은 죄인입니다. 자기가 주인된 죄인입니다.",
-          "english": "We are sinners who have rebelled against God and do not believe in Him — sinners who have made ourselves our own lord.",
-          "spanish": "Somos pecadores que hemos traicionado a Dios y no creemos en Él — pecadores que nos hemos hecho nuestros propios señores."
+          "itemTitle": "창조",
+          "itemTitleEn": "Creator",
+          "korean": "하나님께서 하늘과 땅, 그리고 인간을 창조하셨습니다.",
+          "english": "God created the heavens, the earth, and human beings.",
+          "spanish": "Dios creó los cielos, la tierra y a los seres humanos.",
+          "scripture": {
+            "ref": "Genesis 1:1",
+            "korean": "창세기 1:1: \"태초에 하나님이 천지를 창조하시니라.\"",
+            "english": "Genesis 1:1: \"In the beginning God created the heavens and the earth.\"",
+            "spanish": "Génesis 1:1: \"En el principio creó Dios los cielos y la tierra.\""
+          }
         },
         {
           "id": 2,
-          "itemTitle": "십자가",
-          "itemTitleEn": "Cross",
-          "korean": "그 죄를 해결하기 위하여, 하나님이신 예수님께서 오셔서, 십자가에서 단번에 우리의 모든 죄를 완전히 영원히 사해주셨습니다.",
-          "english": "To resolve that sin, Jesus, who is God, came and on the cross once and for all completely and eternally forgave all our sins.",
-          "spanish": "Para resolver ese pecado, Jesús, quien es Dios, vino y en la cruz de una vez por todas perdonó completa y eternamente todos nuestros pecados."
+          "itemTitle": "죄",
+          "itemTitleEn": "Sin",
+          "korean": "모든 사람은 죄를 지었습니다.",
+          "english": "All people have sinned.",
+          "spanish": "Todos han pecado.",
+          "scripture": {
+            "ref": "Romans 3:23",
+            "korean": "로마서 3:23: \"모든 사람이 죄를 범하였으매 하나님의 영광이 이르지 못하더니\"",
+            "english": "Romans 3:23: \"For all have sinned and fall short of the glory of God.\"",
+            "spanish": "Romanos 3:23: \"Por cuanto todos pecaron y están destituidos de la gloria de Dios.\""
+          }
         },
         {
           "id": 3,
-          "itemTitle": "부활",
-          "itemTitleEn": "Resurrection",
-          "korean": "그런 예수님이 하나님이라는 사실을 믿는 근거는 예수님이 부활하셨기 때문입니다.",
-          "english": "The reason we believe Jesus is God is because He rose from the dead.",
-          "spanish": "La razón por la que creemos que Jesús es Dios es porque Él resucitó de entre los muertos."
+          "itemTitle": "십자가",
+          "itemTitleEn": "Cross",
+          "korean": "하나님께서 우리를 사랑하셔서 독생자를 보내어 우리 대신 십자가에서 죽게 하시고, 우리의 죄를 짊어지게 하셨습니다. 그리고 그분을 죽은 자 가운데서 살리셨습니다.",
+          "english": "God loved us and sent His one and only Son to die on the cross in our place, bearing the punishment for our sins. He then raised Him from the dead.",
+          "spanish": "Dios nos amó y envió a Su único Hijo para morir en la cruz en nuestro lugar, llevando el castigo por nuestros pecados. Luego lo resucitó de entre los muertos.",
+          "scripture": {
+            "ref": "John 3:16",
+            "korean": "요한복음 3:16: \"하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니 이는 그를 믿는 자마다 멸망하지 않고 영생을 얻게 하려 하심이라.\"",
+            "english": "John 3:16: \"For God so loved the world, that he gave his only Son, that whoever believes in him should not perish but have eternal life.\"",
+            "spanish": "Juan 3:16: \"Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree no se pierda, mas tenga vida eterna.\""
+          }
         },
         {
           "id": 4,
-          "itemTitle": "회개",
-          "itemTitleEn": "Repentance",
-          "korean": "그렇기 때문에, 우리는 '자기가 주인된 죄'를 하나님 앞에 회개하고, 예수님을 나의 주인으로 모셔야 합니다.",
-          "english": "Therefore, we must repent before God of the sin of making ourselves lord, and receive Jesus as the Lord of our lives.",
-          "spanish": "Por lo tanto, debemos arrepentirnos ante Dios del pecado de habernos hecho nuestros propios señores, y recibir a Jesús como el Señor de nuestras vidas."
+          "itemTitle": "부활",
+          "itemTitleEn": "Resurrection",
+          "korean": "예수님께서는 성경대로 죽으시고 부활하셨습니다.",
+          "english": "Jesus died and rose again in accordance with the Scriptures.",
+          "spanish": "Jesucristo murió y resucitó conforme a las Escrituras.",
+          "scripture": {
+            "ref": "1 Corinthians 15:3–4",
+            "korean": "고린도전서 15:3–4: \"내가 받은 것을 먼저 너희에게 전하였노니 이는 성경대로 그리스도께서 우리 죄를 위하여 죽으시고 장사 지낸 바 되셨다가 성경대로 사흘 만에 다시 살아나사\"",
+            "english": "1 Corinthians 15:3–4: \"For I delivered to you as of first importance what I also received: that Christ died for our sins in accordance with the Scriptures, that he was buried, that he was raised on the third day in accordance with the Scriptures.\"",
+            "spanish": "1 Corintios 15:3–4: \"Porque primeramente os he enseñado lo que asimismo recibí: que Cristo murió por nuestros pecados conforme a las Escrituras; que fue sepultado y que resucitó al tercer día conforme a las Escrituras.\""
+          }
         },
         {
           "id": 5,
-          "itemTitle": "영접",
-          "itemTitleEn": "Receive",
-          "korean": "제가 당신의 입장에서 예수님을 영접하는 기도를 하겠습니다. 이 기도를 나의 기도로 동의하시면 마지막에 '아멘'이라고 답하시면 됩니다.",
-          "english": "I will pray the prayer of receiving Jesus on your behalf. If you agree with this prayer as your own, please say 'Amen' at the end.",
-          "spanish": "Voy a orar la oración de recibir a Jesús en su nombre. Si está de acuerdo con esta oración como suya propia, por favor diga 'Amén' al final."
+          "itemTitle": "불신의 죄",
+          "itemTitleEn": "Not Believing",
+          "korean": "성령께서는 예수님을 믿지 않는 죄에 대해 세상을 책망하십니다. 인류는 이중적인 죄를 짓고 있습니다: 창조주 하나님을 거부하고, 우리의 구원을 위해 죽으시고 부활하신 예수님을 거부하는 것입니다. 예수님을 믿기를 거부하는 사람은 그리스도를 주님으로 섬기는 대신 여전히 자기 삶의 주인으로 살아갑니다.",
+          "english": "The Holy Spirit convicts the world of the sin of not believing in Jesus Christ. Humanity is guilty of a twofold sin: rejecting God the Creator and rejecting Jesus Christ, who died and rose again for our salvation. The individual who rejects belief in Jesus still considers themselves the master of their life instead of submitting to Christ as Lord.",
+          "spanish": "El Espíritu Santo convence al mundo del pecado de no creer en Jesucristo. La humanidad es culpable de un doble pecado: rechazar a Dios el Creador y rechazar a Jesucristo, quien murió y resucitó para nuestra salvación. Quien rechaza a Jesús sigue considerándose dueño de su propia vida en lugar de someterse a Cristo como Señor.",
+          "scripture": {
+            "ref": "John 16:8–9",
+            "korean": "요한복음 16:8–9: \"그가 와서 죄에 대하여, 의에 대하여, 심판에 대하여 세상을 책망하시리라; 죄에 대하여라 함은 그들이 나를 믿지 아니함이요\"",
+            "english": "John 16:8–9: \"When he comes, he will convict the world concerning sin and righteousness and judgment: concerning sin, because they do not believe in me.\"",
+            "spanish": "Juan 16:8–9: \"Y cuando él venga, convencerá al mundo de pecado, de justicia y de juicio; de pecado, por cuanto no creen en mí.\""
+          }
+        },
+        {
+          "id": 6,
+          "itemTitle": "회개",
+          "itemTitleEn": "Repentance",
+          "korean": "예수 그리스도를 주님으로 섬기는 대신 자기 삶의 주인이 되는 죄를 회개해야 합니다. 자기 통치를 버리고, 예수 그리스도를 믿으며, 그분을 구원자와 주님으로 영접하십시오. 예수님을 믿지 않은 죄를 회개하고 예수 그리스도를 주님과 구원자로 신뢰한다면, 죄를 용서받고 영생을 얻게 됩니다.",
+          "english": "You need to repent of the sin of being the master of your own life instead of submitting to Jesus Christ as Lord. Turn away from self-rule, place your faith in Jesus Christ, and receive Him as your Savior and Lord. If you repent from your sin of not believing in Jesus and trust in Jesus Christ as your Lord and Savior, your sins will be forgiven, and you will receive eternal life.",
+          "spanish": "Necesitas arrepentirte del pecado de ser el dueño de tu propia vida en lugar de someterte a Jesucristo como Señor. Apártate del gobierno propio, pon tu fe en Jesucristo y recíbelo como tu Salvador y Señor. Si te arrepientes de no creer en Jesús y confías en Él como tu Salvador y Señor, tus pecados serán perdonados y recibirás la vida eterna.",
+          "scripture": {
+            "ref": "Acts 2:38",
+            "korean": "사도행전 2:38: \"베드로가 이르되 너희가 회개하여 각각 예수 그리스도의 이름으로 세례를 받고 죄 사함을 받으라\"",
+            "english": "Acts 2:38: \"Repent and be baptized every one of you in the name of Jesus Christ for the forgiveness of your sins.\"",
+            "spanish": "Hechos 2:38: \"Arrepentíos y bautícese cada uno de vosotros en el nombre de Jesucristo para perdón de los pecados.\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "invitation",
+      "title": "영접 초대",
+      "titleEn": "Invitation",
+      "items": [
+        {
+          "id": 7,
+          "korean": "예수 그리스도를 주님과 구원자로 마음에 영접하시겠습니까?",
+          "english": "Would you like to invite Jesus Christ into your heart as Lord and Savior?",
+          "spanish": "¿Te gustaría recibir a Jesucristo en tu corazón como tu Señor y Salvador?"
         }
       ]
     },
     {
       "id": "prayer",
       "title": "영접기도",
-      "titleEn": "Prayer of Acceptance",
+      "titleEn": "Prayer of Invitation",
       "items": [
         {
-          "id": 6,
-          "korean": "기도하겠습니다",
+          "id": 8,
+          "korean": "기도하겠습니다.",
           "english": "Let us pray.",
           "spanish": "Vamos a orar."
         },
         {
-          "id": 7,
-          "korean": "사랑하시는 하나님",
-          "english": "Loving God,",
-          "spanish": "Amado Dios,"
-        },
-        {
-          "id": 8,
-          "korean": "제가 하나님을 모르고, 제가 주인되서 제 멋대로 살았던 죄를 회개합니다.",
-          "english": "I repent of the sin of not knowing You, God, and living as my own lord, doing things my own way.",
-          "spanish": "Me arrepiento del pecado de no conocerte, Dios, y de haber vivido como mi propio señor, haciendo las cosas a mi manera."
-        },
-        {
           "id": 9,
-          "korean": "그 죄를 위하여 하나님께서 오셔서, 대신 죽으시고, 모든 죄를 완전히 영원히 사해주신 것 감사합니다.",
-          "english": "Thank You that You came for that sin, died in my place, and completely and eternally forgave all sins.",
-          "spanish": "Gracias porque viniste por ese pecado, moriste en mi lugar, y perdonaste completa y eternamente todos los pecados."
+          "korean": "친애하는 하나님,",
+          "english": "Dear God,",
+          "spanish": "Querido Dios,"
         },
         {
           "id": 10,
-          "korean": "그리고 부활하셔서, 하나님께서 그렇게 하심을 증명해주셔서 감사합니다.",
-          "english": "And thank You for rising from the dead, proving that You, God, did all of this.",
-          "spanish": "Y gracias por resucitar de entre los muertos, demostrando que Tú, Dios, hiciste todo esto."
+          "korean": "저는 당신을 거부한 죄인임을 고백합니다.",
+          "english": "I confess that I am a sinner who has rejected You.",
+          "spanish": "Confieso que soy un pecador que te ha rechazado."
         },
         {
           "id": 11,
-          "korean": "이제 제가 주인된 죄를 주 앞에 회개합니다.",
-          "english": "Now I repent before You, Lord, of the sin of being my own lord.",
-          "spanish": "Ahora me arrepiento ante Ti, Señor, del pecado de haber sido mi propio señor."
+          "korean": "당신을 거부한 죄를 회개합니다.",
+          "english": "I repent of my sin of rejecting You.",
+          "spanish": "Me arrepiento de mi pecado de rechazarte."
         },
         {
           "id": 12,
-          "korean": "예수님, 제 삶의 주인으로 들어오셔서 제 삶을 주관해주세요.",
-          "english": "Jesus, please come in as the Lord of my life and take control of my life.",
-          "spanish": "Jesús, por favor entra como el Señor de mi vida y toma control de mi vida."
+          "korean": "예수님을 믿지 않은 죄를 회개합니다.",
+          "english": "I repent of my sin of not believing in Jesus.",
+          "spanish": "Me arrepiento de mi pecado de no creer en Jesús."
         },
         {
           "id": 13,
-          "korean": "예수님의 이름으로 기도했습니다.",
-          "english": "I prayed in the name of Jesus.",
-          "spanish": "Oré en el nombre de Jesús."
+          "korean": "예수님께서 저의 죄를 위해 십자가에서 죽으시고 죽은 자 가운데서 부활하셨음을 믿습니다.",
+          "english": "I believe that Jesus died on the cross for my sins and rose again from the dead.",
+          "spanish": "Creo que Jesús murió en la cruz por mis pecados y resucitó de entre los muertos."
         },
         {
           "id": 14,
-          "korean": "아멘",
+          "korean": "예수님, 당신을 제 삶의 주님과 구원자로 영접합니다.",
+          "english": "Jesus, I receive You as the Lord and Savior of my life.",
+          "spanish": "Jesús, te recibo como el Señor y Salvador de mi vida."
+        },
+        {
+          "id": 15,
+          "korean": "당신은 하나님의 아들이십니다.",
+          "english": "You are the Son of God.",
+          "spanish": "Tú eres el Hijo de Dios."
+        },
+        {
+          "id": 16,
+          "korean": "제 마음과 삶에 주님과 구원자로 들어오시기를 원합니다.",
+          "english": "Please come into my heart and my life as my Lord and Savior.",
+          "spanish": "Por favor entra en mi corazón y en mi vida como mi Señor y Salvador."
+        },
+        {
+          "id": 17,
+          "korean": "예수님의 이름으로 기도드립니다,",
+          "english": "In Jesus' name I pray,",
+          "spanish": "En el nombre de Jesús oro,"
+        },
+        {
+          "id": 18,
+          "korean": "아멘.",
           "english": "Amen.",
           "spanish": "Amén."
         }
